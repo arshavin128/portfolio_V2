@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arshavin Dega Nazaro (Ega) — Portofolio Digital</title>
+  <meta name="description" content="Portofolio digital Arshavin Dega Nazaro (Ega), siswa XI TJKT 1 SMKN 1 Blitar di bidang Teknik Jaringan Komputer dan Telekomunikasi, administrasi basis data, serta pemrograman." />
+  <meta name="theme-color" content="#0a0c0d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230a0c0d'/%3E%3Cpath d='M6 7v10M12 5v14M18 9v6' stroke='white' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Preview link (WhatsApp, Instagram, dll.)
+       PENTING: og:image & og:url harus URL lengkap (https://...).
+       Ganti GANTI-URL-WEBSITE-KAMU dengan alamat web portofolio ini setelah di-upload. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Arshavin Dega Nazaro (Ega) — Portofolio Digital" />
+  <meta property="og:description" content="Portofolio siswa XI TJKT 1 SMKN 1 Blitar: jaringan MikroTik, basis data, dan pemrograman web." />
+  <meta property="og:image" content="https://GANTI-URL-WEBSITE-KAMU/assets/profile.png" />
+  <meta property="og:url" content="https://GANTI-URL-WEBSITE-KAMU/" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <!-- Multilingual Intro Preloader -->
+  <div class="intro-screen" id="intro-screen" aria-hidden="true">
+    <div class="d-flex align-items-center gap-3">
+      <span class="intro-screen__dot"></span>
+      <span class="intro-screen__word" id="intro-word">Halo</span>
+    </div>
+    <span class="intro-screen__skip" id="intro-skip">Ketuk untuk lewati</span>
+  </div>
+  <script>
+    (function () {
+      var screen = document.getElementById("intro-screen");
+      var word = document.getElementById("intro-word");
+      if (!screen || !word) return;
+
+      // Tampilkan intro hanya sekali per sesi tab (reload / pindah halaman tidak mengulang)
+      var SEEN_KEY = "portfolio_intro_seen";
+      try {
+        if (sessionStorage.getItem(SEEN_KEY) === "1") {
+          screen.parentNode.removeChild(screen);
+          return;
+        }
+        sessionStorage.setItem(SEEN_KEY, "1");
+      } catch (err) { /* storage diblokir: intro tetap tampil seperti biasa */ }
+
+      var skipHint = document.getElementById("intro-skip");
+      try {
+        if (skipHint && localStorage.getItem("portfolio_lang") === "en") {
+          skipHint.textContent = "Tap to skip";
+        }
+      } catch (err) {}
+
+      var greetings = [
+        "Halo", "Hello", "Hola", "Bonjour", "Ciao",
+        "こんにちは", "안녕하세요", "Hallo", "مرحبا", "Sugeng Rawuh"
+      ];
+      var i = 0;
+      var finished = false;
+
+      function finishIntro() {
+        if (finished) return;
+        finished = true;
+        screen.classList.add("is-done");
+        document.body.style.overflow = "";
+        setTimeout(function () {
+          if (screen && screen.parentNode) screen.parentNode.removeChild(screen);
+        }, 900);
+      }
+
+      function stepGreeting() {
+        if (finished) return;
+        i++;
+        if (i < greetings.length) {
+          word.textContent = greetings[i];
+          setTimeout(stepGreeting, i === greetings.length - 1 ? 340 : 150);
+        } else {
+          finishIntro();
+        }
+      }
+
+      screen.addEventListener("click", finishIntro);
+
+      setTimeout(stepGreeting, 300);
+      setTimeout(finishIntro, 3200);
+    })();
+  </script>
+
+  <!-- ==================== BOOTSTRAP NAVBAR ==================== -->
+  <header class="fixed-top pt-3 px-3">
+    <nav class="navbar navbar-expand-lg custom-navbar mx-auto px-3 py-2 rounded-3 shadow-sm">
+      <div class="container-fluid px-1">
+        <a class="navbar-brand d-flex align-items-center gap-3 m-0" href="#hero">
+          <span class="nav__logo d-grid" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 7v10M12 5v14M18 9v6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+          </span>
+          <span class="nav__name">CODE BY <strong>EGA</strong></span>
+        </a>
+
+          
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+          <button type="button" class="btn btn-outline-dark btn-sm nav__tool-btn" id="lang-toggle" aria-label="Ganti Bahasa">ID &rarr; EN</button>
+          
+          <button type="button" class="btn btn-outline-dark btn-sm nav__tool-btn nav__music-btn" id="bgm-toggle" aria-label="Putar / Jeda Musik" title="Background Music" aria-pressed="false">
+            <span class="music-bars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+          </button>
+
+          <button type="button" class="btn btn-outline-dark btn-sm nav__tool-btn nav__theme-btn" id="theme-toggle" aria-label="Ubah Mode Gelap/Terang" title="Dark / Light Mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+
+          <a class="btn btn-outline-dark nav__cta d-none d-lg-inline-flex align-items-center" href="#contact" data-i18n="nav_contact">Contact</a>
+          
+          <button class="navbar-toggler nav__burger ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Buka menu">
+            <span></span><span></span>
+          </button>
+        </div>
+
+        <audio id="bgm-audio" src="assets/bgm.mp3" loop preload="auto"></audio>
+        <div class="collapse navbar-collapse justify-content-center order-lg-2" id="mainNavbar">
+          <ul class="navbar-nav align-items-lg-center gap-lg-3 my-2 my-lg-0">
+            <li class="nav-item">
+              <a class="nav-link" href="#about" data-i18n="nav_about">About Me</a>
+            </li>
+            <li class="nav-item d-none d-lg-block nav__slash">/</li>
+            <li class="nav-item">
+              <a class="nav-link" href="#tech-stack" data-i18n="nav_stack">Tools</a>
+            </li>
+            <li class="nav-item d-none d-lg-block nav__slash">/</li>
+            <li class="nav-item">
+              <a class="nav-link" href="#education" data-i18n="nav_edu">Education</a>
+            </li>
+            <li class="nav-item d-none d-lg-block nav__slash">/</li>
+            <li class="nav-item">
+              <a class="nav-link" href="#certificate" data-i18n="nav_cert">Certificate</a>
+            </li>
+            <li class="nav-item d-none d-lg-block nav__slash">/</li>
+            <li class="nav-item">
+              <a class="nav-link" href="#project" data-i18n="nav_project">Project</a>
+            </li>
+            <li class="nav-item d-lg-none mt-2">
+              <a class="btn btn-dark w-100" href="#contact" data-i18n="nav_contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <main class="hero position-relative overflow-hidden" id="hero">
+    <svg class="hero__arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="430" cy="300" r="440" />
+      <circle cx="1180" cy="760" r="330" />
+    </svg>
+
+    <!-- Efek Salju Lapisan Belakang Khusus Beranda -->
+    <canvas id="hero-snow" aria-hidden="true"></canvas>
+
+    <p class="hero__tagline d-flex flex-column m-0">
+      <span data-i18n="hero_class">XI TJKT 1 &middot; Absen 10</span>
+      <span data-i18n="hero_role">Jaringan, Database &amp; Web Dev</span>
+    </p>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span class="marquee__group">
+          <span>Arshavin Dega Nazaro</span><i class="marquee__dot"></i>
+          <span>Arshavin Dega Nazaro</span><i class="marquee__dot"></i>
+        </span>
+        <span class="marquee__group">
+          <span>Arshavin Dega Nazaro</span><i class="marquee__dot"></i>
+          <span>Arshavin Dega Nazaro</span><i class="marquee__dot"></i>
+        </span>
+      </div>
+    </div>
+    <h1 class="visually-hidden">Arshavin Dega Nazaro — XI TJKT 1</h1>
+
+  <!-- Interactive Reveal Portrait (Photo to Sketch) -->
+    <figure class="hero__portrait m-0" id="reveal-container">
+      <!-- Gambar 1: Foto Asli (Dasar) -->
+      <img src="assets/profile.png" class="portrait-base" alt="Potret Arshavin Dega Nazaro (Ega)" />
+      
+      <!-- Gambar 2: Sketsa Hitam-Putih (Lapisan Atas) -->
+      <img src="assets/sketsa.png" class="portrait-overlay" id="reveal-overlay" alt="Sketsa Arshavin Dega Nazaro" aria-hidden="true" />
+    </figure>
+
+    <a class="hero__scroll d-flex flex-column align-items-center gap-3 text-decoration-none" href="#about">
+      <span data-i18n="scroll_down">Scroll down</span>
+      <svg viewBox="0 0 24 42" fill="none" aria-hidden="true">
+        <path d="M12 0v38M3 29l9 10 9-10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </main>
+
+  <!-- ==================== 01. ABOUT ME ==================== -->
+  <section class="about position-relative d-flex flex-column justify-content-center" id="about">
+    <div class="container-xl">
+      <div class="d-flex justify-content-between align-items-start mb-4">
+        <h2 class="about__title m-0"><span class="about__slash">/</span><span class="roll-wrap"><span class="roll" data-i18n="title_about">About Me</span></span></h2>
+        <span class="section-count text-white-50">01<span class="opacity-50">/05</span></span>
+      </div>
+
+      <div class="row g-4 g-lg-5 align-items-start mt-2 ps-lg-5">
+        <div class="col-12 col-md-3">
+          <svg class="about__arrow" viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M16 84L80 20M34 18h48v48" stroke="currentColor" stroke-width="13" fill="none" stroke-linecap="butt" stroke-linejoin="miter"/>
+          </svg>
+        </div>
+        <div class="col-12 col-md-9 about__text">
+          <p class="lead fw-normal" data-i18n="about_bio">&ldquo;Selamat datang di portofolio digital saya. Nama saya Ega dari kelas XI TJKT 1 (No. Absen 10). Portofolio ini disusun sebagai wadah dokumentasi dan unjuk kerja atas kompetensi yang saya pelajari di bidang Teknik Jaringan Komputer dan Telekomunikasi, administrasi basis data, serta pemrograman.&rdquo;</p>
+          <p class="about__note mt-4" data-i18n="about_note">Arshavin Dega Nazaro &middot; Siswa SMKN 1 Blitar &middot; Kota Blitar, Jawa Timur</p>
+
+          <!-- Bootstrap Progress Skill Bars -->
+          <div class="row g-4 mt-4 pt-4 border-top border-secondary border-opacity-25">
+            <div class="col-12 col-sm-6 skill">
+              <div class="d-flex justify-content-between skill__head mb-2">
+                <span>Database &amp; MySQL</span>
+                <span>90%</span>
+              </div>
+              <div class="progress skill__bar" role="progressbar" aria-label="Database dan MySQL" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-white" style="width: 90%"></div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 skill">
+              <div class="d-flex justify-content-between skill__head mb-2">
+                <span>Java Programming</span>
+                <span>70%</span>
+              </div>
+              <div class="progress skill__bar" role="progressbar" aria-label="Java Programming" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-white" style="width: 70%"></div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 skill">
+              <div class="d-flex justify-content-between skill__head mb-2">
+                <span data-i18n="skill_net">MikroTik &amp; Jaringan Komputer</span>
+                <span>85%</span>
+              </div>
+              <div class="progress skill__bar" role="progressbar" aria-label="MikroTik dan Jaringan Komputer" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-white" style="width: 85%"></div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 skill">
+              <div class="d-flex justify-content-between skill__head mb-2">
+                <span>HTML, CSS &amp; JavaScript</span>
+                <span>80%</span>
+              </div>
+              <div class="progress skill__bar" role="progressbar" aria-label="HTML, CSS, dan JavaScript" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar bg-white" style="width: 80%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ==================== MY TECH STACK & TOOLS (BOOTSTRAP 5 GRID) ==================== -->
+  <section class="stack py-5" id="tech-stack">
+    <div class="container-xl py-4">
+      <div class="d-flex justify-content-between align-items-start mb-4 stack__header">
+        <div>
+          <span class="stack__kicker text-uppercase fw-bold mb-2" data-i18n="stack_kicker">SKILLS &amp; TOOLS</span>
+          <h2 class="works__title m-0"><span class="works__slash">/</span><span class="roll-wrap"><span class="roll" data-i18n="stack_title">My Tech Stack</span></span></h2>
+        </div>
+      </div>
+
+      <!-- Kategori 1: Web & Programming -->
+      <div class="row g-4 py-4 border-top stack__group">
+        <div class="col-12 col-lg-4">
+          <h3 class="h5 fw-bold mb-2" data-i18n="stack_cat1_title">Web &amp; Programming</h3>
+          <p class="stack__desc mb-0" data-i18n="stack_cat1_desc">Bahasa pemrograman dan framework antarmuka untuk membangun website responsif serta aplikasi berbasis objek.</p>
+        </div>
+        <div class="col-12 col-lg-8">
+          <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="none"><path d="M4 3l1.45 16.2L12 21l6.55-1.8L20 3H4z" fill="#E34F26"/><path d="M12 4.5v14.9l5.3-1.45L18.5 4.5H12z" fill="#EF652A"/><path d="M12 10.5H8.8l-.2-2.2H12V6.2H6.4l.6 6.4H12v-2.1zm0 5.6l-2.6-.7-.15-1.8H7.1l.3 3.5L12 18.4v-2.3z" fill="#EBEBEB"/><path d="M12 10.5v2.1h2.9l-.28 3.1-2.62.7v2.3l4.6-1.3.65-6.9H12zm0-4.3v2.1h5.4l.2-2.1H12z" fill="#fff"/></svg>
+                <span class="stack-card__name">HTML5</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="none"><path d="M4 3l1.45 16.2L12 21l6.55-1.8L20 3H4z" fill="#1572B6"/><path d="M12 4.5v14.9l5.3-1.45L18.5 4.5H12z" fill="#33A9DC"/><path d="M12 10.5H8.5l.2 2.1H12v-2.1zm0-4.3H6.6l.2 2.1H12V6.2zm0 9.9l-2.6-.7-.15-1.8H7.1l.3 3.5L12 18.4v-2.3z" fill="#EBEBEB"/><path d="M12 6.2v2.1h3.2l-.2 2.2H12v2.1h2.8l-.28 3.1-2.52.7v2.3l4.6-1.3.8-9.1H12z" fill="#fff"/></svg>
+                <span class="stack-card__name">CSS3</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" fill="#F7DF1E"/><path d="M10.5 15.8c0 1.4-.8 2.2-2.2 2.2-1 0-1.7-.5-2.1-1.2l1.2-.8c.2.4.5.7.9.7.5 0 .8-.3.8-1v-4.5h1.4v4.6zm5.9.2c0 1.3-1 2.1-2.5 2.1-1.3 0-2.1-.6-2.5-1.4l1.2-.7c.3.5.7.8 1.3.8.6 0 1-.3 1-.7 0-.5-.4-.7-1.2-1l-.4-.2c-1.1-.5-1.8-1.1-1.8-2.3 0-1.2.9-2 2.3-2 1 0 1.7.4 2.2 1.2l-1.2.7c-.2-.4-.5-.6-1-.6-.5 0-.8.3-.8.6 0 .4.3.6 1 .9l.4.2c1.3.5 2 1.1 2 2.4z" fill="#000"/></svg>
+                <span class="stack-card__name">JavaScript</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" fill="#7952B3"/><path d="M9.2 7.5h3.5c1.5 0 2.5.8 2.5 2 0 .9-.6 1.6-1.4 1.8v.1c1.1.2 1.8 1 1.8 2.1 0 1.5-1.1 2.5-2.9 2.5H9.2V7.5zm1.7 3.4h1.5c.8 0 1.2-.4 1.2-1s-.4-1-1.2-1h-1.5v2zm0 3.7h1.7c.9 0 1.4-.4 1.4-1.1 0-.7-.5-1.1-1.4-1.1h-1.7v2.2z" fill="#fff"/></svg>
+                <span class="stack-card__name">Bootstrap 5</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="none"><path d="M9.5 16.5s-.9.5.6.7c1.8.2 2.7.2 4.7-.2 0 0 .5.3 1.2.6-4.3 1.8-9.7-.1-6.5-1.1zm-.6-2.4s-1 .7.5.9c1.9.2 3.5.2 6.1-.3 0 0 .4.4.9.6-5.2 1.5-11 .1-7.5-1.2z" fill="#5382A1"/><path d="M13.2 10.6c1.1 1.3-.3 2.4-.3 2.4s2.8-1.4 1.5-3.2c-1.2-1.7-2.1-2.5 2.8-5.3 0 0-7.7 1.9-4 6.1z" fill="#E76F00"/><path d="M17.5 18.4s.7.6-.8 1c-2.8.8-11.6 1.1-14 0-.9-.4.8-.9 1.3-1 .5-.1.8-.1.8-.1-1-.7-6.3 1.3-2.7 1.9 9.8 1.6 17.8-.7 15.4-1.8z" fill="#5382A1"/></svg>
+                <span class="stack-card__name">Java OOP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kategori 2: Database & Local Server -->
+      <div class="row g-4 py-4 border-top stack__group">
+        <div class="col-12 col-lg-4">
+          <h3 class="h5 fw-bold mb-2" data-i18n="stack_cat2_title">Database &amp; Server</h3>
+          <p class="stack__desc mb-0" data-i18n="stack_cat2_desc">Sistem manajemen basis data relasional (DDL, DML, DCL) dan lingkungan server lokal untuk pengembangan.</p>
+        </div>
+        <div class="col-12 col-lg-8">
+          <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="7" ry="3" stroke="#00758F" stroke-width="2"/><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" stroke="#00758F" stroke-width="2"/><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" stroke="#F29111" stroke-width="2"/></svg>
+                <span class="stack-card__name">MySQL / MariaDB</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" fill="#FB7A24"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+                <span class="stack-card__name">XAMPP</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" fill="#6C78AF"/><path d="M7 9h10M7 13h6M7 17h8" stroke="#F89C0E" stroke-width="2" stroke-linecap="round"/></svg>
+                <span class="stack-card__name">phpMyAdmin</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kategori 3: Networking & Tools -->
+      <div class="row g-4 py-4 border-top border-bottom stack__group">
+        <div class="col-12 col-lg-4">
+          <h3 class="h5 fw-bold mb-2" data-i18n="stack_cat3_title">Networking &amp; Tools</h3>
+          <p class="stack__desc mb-0" data-i18n="stack_cat3_desc">Perangkat administrasi jaringan router, editor kode, serta platform version control dan deployment.</p>
+        </div>
+        <div class="col-12 col-lg-8">
+          <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 g-3">
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" fill="#293239"/><circle cx="7.5" cy="12" r="1.5" fill="#4ADE80"/><circle cx="12" cy="12" r="1.5" fill="#38BDF8"/><circle cx="16.5" cy="12" r="1.5" fill="#FACC15"/></svg>
+                <span class="stack-card__name">MikroTik Winbox</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="none"><path d="M16.5 3L8 10.6 4.5 8 3 9.2 6.6 12 3 14.8 4.5 16 8 13.4 16.5 21 21 18.8V5.2L16.5 3zm0 4.3v9.4L11.2 12l5.3-4.7z" fill="#007ACC"/></svg>
+                <span class="stack-card__name">VS Code</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.48 2 2 6.58 2 12.24c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.66.35-1.12.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.38 9.38 0 0 1 12 6.84c.85 0 1.71.12 2.5.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.24C22 6.58 17.52 2 12 2z"/></svg>
+                <span class="stack-card__name">Git &amp; GitHub</span>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card stack-card d-flex flex-column align-items-center justify-content-center text-center p-3 rounded-3 h-100">
+                <svg class="stack-card__icon mb-2" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" fill="#1E293B"/><path d="M7 9l3.5 3L7 15M12 15h5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="stack-card__name">CMD &amp; PowerShell</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02. EDUCATION ==================== -->
+  <section class="edu position-relative" id="education">
+    <div class="container-xl">
+      <div class="d-flex justify-content-between align-items-start mb-4">
+        <h2 class="works__title m-0"><span class="works__slash">/</span><span class="roll-wrap"><span class="roll" data-i18n="title_edu">Education</span></span></h2>
+        <span class="section-count opacity-50">02<span class="opacity-50">/05</span></span>
+      </div>
+
+      <div class="edu__list border-top">
+        <article class="row py-4 border-bottom edu__item align-items-baseline">
+          <div class="col-12 col-md-3">
+            <span class="edu__year" data-i18n="edu_now">2025 &mdash; Sekarang</span>
+          </div>
+          <div class="col-12 col-md-9">
+            <h3 class="edu__school">SMKN 1 Blitar (Smekensa)</h3>
+            <p class="edu__major mb-1" data-i18n="edu_smk_major">Teknik Jaringan Komputer dan Telekomunikasi (XI TJKT 1)</p>
+            <p class="edu__addr mb-0">Jl. Kenari No.30, Kelurahan Plosokerep, Kecamatan Sananwetan, Kota Blitar, Jawa Timur 66134</p>
+          </div>
+        </article>
+
+        <article class="row py-4 border-bottom edu__item align-items-baseline">
+          <div class="col-12 col-md-3">
+            <span class="edu__year">2022 &mdash; 2025</span>
+          </div>
+          <div class="col-12 col-md-9">
+            <h3 class="edu__school">MTs Darussalam Kademangan</h3>
+            <p class="edu__major mb-1" data-i18n="edu_mts_major">Pendidikan Menengah Pertama</p>
+            <p class="edu__addr mb-0">Jl. Bima No. 27 Kademangan Blitar. Kabupaten Blitar, Jawa Timur</p>
+          </div>
+        </article>
+
+        <article class="row py-4 border-bottom edu__item align-items-baseline">
+          <div class="col-12 col-md-3">
+            <span class="edu__year">2016 &mdash; 2022</span>
+          </div>
+          <div class="col-12 col-md-9">
+            <h3 class="edu__school">SDI Aisyiyah Suruhwadang</h3>
+            <p class="edu__major mb-1" data-i18n="edu_sd_major">Pendidikan Dasar Islam</p>
+            <p class="edu__addr mb-0">Jl. Raya Trisula No.44, Krajan, Suruhwadang, Kec. Kademangan, Kabupaten Blitar, Jawa Timur 66161</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. CERTIFICATE & AWARDS ==================== -->
+  <section class="cert position-relative overflow-hidden" id="certificate">
+    <div class="container-xl">
+      <div class="cert__header d-flex flex-wrap align-items-end justify-content-between gap-4 mb-5">
+        <div>
+          <span class="cert__kicker" data-i18n="cert_kicker">03 / 05 &mdash; PENCAPAIAN</span>
+          <h2 class="about__title m-0"><span class="about__slash">/</span><span class="roll-wrap"><span class="roll" data-i18n="title_cert">Certificate</span></span></h2>
+          <p class="cert__lead mt-3 mb-0" data-i18n="cert_lead">Dokumentasi sertifikat uji kompetensi keahlian dan penghargaan olimpiade tingkat regional hingga nasional.</p>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <button type="button" class="btn btn-outline-light rounded-circle cert__nav-btn" id="cert-prev" aria-label="Sertifikat sebelumnya">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="cert__counter" id="cert-counter">01 / 05</span>
+          <button type="button" class="btn btn-outline-light rounded-circle cert__nav-btn" id="cert-next" aria-label="Sertifikat berikutnya">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Coverflow Stage -->
+      <div class="coverflow d-flex flex-column align-items-center" id="cert-coverflow">
+        <div class="coverflow__stage">
+          <figure class="coverflow__slide is-center" data-index="0">
+            <img src="assets/cert1.jpg" alt="Sertifikat Kompetensi Teknik Komputer dan Jaringan" />
+          </figure>
+          <figure class="coverflow__slide is-next-1" data-index="1">
+            <img src="assets/cert2.jpg" alt="Peraih Medali Perak Bahasa Inggris RSC 2025" />
+          </figure>
+          <figure class="coverflow__slide is-next-2" data-index="2">
+            <img src="assets/cert3.jpg" alt="Peringkat 4 Bahasa Inggris BIOS 2026" />
+          </figure>
+          <figure class="coverflow__slide is-prev-2" data-index="3">
+            <img src="assets/cert4.jpg" alt="Juara 4 Bahasa Inggris Level 4 JSO Regional 2025" />
+          </figure>
+          <figure class="coverflow__slide is-prev-1" data-index="4">
+            <img src="assets/cert5.jpg" alt="Finalis Provinsi Jawa Timur JSO 2025" />
+          </figure>
+        </div>
+
+        <div class="coverflow__info text-center mt-4" id="cert-info">
+          <span class="coverflow__tag" id="cert-tag"></span>
+          <h3 class="coverflow__title" id="cert-title"></h3>
+          <p class="coverflow__desc" id="cert-desc"></p>
+          <button type="button" class="btn btn-outline-light rounded-pill px-4 py-2 coverflow__zoom-btn" id="cert-zoom-btn" data-i18n="cert_zoom">Perbesar Sertifikat</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MOVING BAND ==================== -->
+  <div class="band" aria-hidden="true">
+    <div class="band__track">
+      <span class="band__group">
+        <span>Arshavin Dega Nazaro</span>
+        <svg class="band__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.1 7.2L20.5 3.5l-3.7 6.4L24 12l-7.2 2.1 3.7 6.4-6.4-3.7L12 24l-2.1-7.2-6.4 3.7 3.7-6.4L0 12l7.2-2.1L3.5 3.5l6.4 3.7z"/></svg>
+        <span>Teknik Jaringan Komputer &amp; Telekomunikasi</span>
+        <svg class="band__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.1 7.2L20.5 3.5l-3.7 6.4L24 12l-7.2 2.1 3.7 6.4-6.4-3.7L12 24l-2.1-7.2-6.4 3.7 3.7-6.4L0 12l7.2-2.1L3.5 3.5l6.4 3.7z"/></svg>
+        <span>SMKN 1 Blitar &middot; 2026</span>
+        <svg class="band__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.1 7.2L20.5 3.5l-3.7 6.4L24 12l-7.2 2.1 3.7 6.4-6.4-3.7L12 24l-2.1-7.2-6.4 3.7 3.7-6.4L0 12l7.2-2.1L3.5 3.5l6.4 3.7z"/></svg>
+      </span>
+      <span class="band__group">
+        <span>Arshavin Dega Nazaro</span>
+        <svg class="band__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.1 7.2L20.5 3.5l-3.7 6.4L24 12l-7.2 2.1 3.7 6.4-6.4-3.7L12 24l-2.1-7.2-6.4 3.7 3.7-6.4L0 12l7.2-2.1L3.5 3.5l6.4 3.7z"/></svg>
+        <span>Teknik Jaringan Komputer &amp; Telekomunikasi</span>
+        <svg class="band__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.1 7.2L20.5 3.5l-3.7 6.4L24 12l-7.2 2.1 3.7 6.4-6.4-3.7L12 24l-2.1-7.2-6.4 3.7 3.7-6.4L0 12l7.2-2.1L3.5 3.5l6.4 3.7z"/></svg>
+        <span>SMKN 1 Blitar &middot; 2026</span>
+        <svg class="band__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.1 7.2L20.5 3.5l-3.7 6.4L24 12l-7.2 2.1 3.7 6.4-6.4-3.7L12 24l-2.1-7.2-6.4 3.7 3.7-6.4L0 12l7.2-2.1L3.5 3.5l6.4 3.7z"/></svg>
+      </span>
+    </div>
+  </div>
+
+  <!-- ==================== 04. PROJECT ==================== -->
+  <section class="works position-relative" id="project">
+    <div class="container-xl">
+      <div class="d-flex justify-content-between align-items-start mb-4">
+        <h2 class="works__title m-0"><span class="works__slash">/</span><span class="roll-wrap"><span class="roll" data-i18n="title_project">Project</span></span></h2>
+        <span class="section-count opacity-50">04<span class="opacity-50">/05</span></span>
+      </div>
+
+      <div class="d-flex flex-column flex-md-row align-items-start justify-content-between gap-4">
+        <p class="works__lead m-0" data-i18n="project_lead">Kumpulan proyek praktikum dan pengembangan mandiri di bidang administrasi jaringan MikroTik, perancangan basis data relasional, serta pemrograman web dan Java.</p>
+        <a class="works__circle align-self-end align-self-md-start" href="#contact"><span data-i18n="project_cta">Hubungi<br />Saya</span></a>
+      </div>
+
+      <div class="d-flex align-items-center justify-content-between gap-3 mt-5 mb-3">
+        <p class="works__label m-0" data-i18n="project_label">Proyek &amp; Praktikum Terpilih</p>
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-secondary rounded-circle works__arrow" data-dir="-1" aria-label="Project sebelumnya">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="btn btn-outline-secondary rounded-circle works__arrow" data-dir="1" aria-label="Project berikutnya">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="works__rail">
+      <!-- 01. BISA DIKUNJUNGI (Ega Tech Store) -->
+      <a class="card border-0 bg-transparent project-card" href="https://arshavin128.github.io/kasir-web/" target="_blank" rel="noopener">
+        <span class="card__media">
+          <img src="assets/webkasir.png" alt="Ega Tech Store" loading="lazy" width="1140" height="840" />
+          <span class="card__index" aria-hidden="true">01</span>
+          <span class="card__btn" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </span>
+        <span class="card__foot">
+          <span class="card__title">Ega Tech Store</span>
+          <span class="card__meta" data-i18n="p1_meta">Aplikasi Kasir Web &middot; HTML/CSS/JS <i>&middot;</i> 2026</span>
+        </span>
+      </a>
+
+<!-- 02. BISA DIKUNJUNGI (Portofolio Versi Awal) -->
+      <a class="card border-0 bg-transparent project-card" href="https://arshavin128.github.io/portofolio-web/" target="_blank" rel="noopener">
+        <span class="card__media">
+          <img src="assets/porto.png" alt="Portofolio Web Versi Awal" loading="lazy" width="1140" height="840" />
+          <span class="card__index" aria-hidden="true">02</span>
+          <span class="card__btn" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </span>
+        <span class="card__foot">
+          <span class="card__title" data-i18n="p2_title">Portofolio Web (Versi Awal)</span>
+          <span class="card__meta" data-i18n="p2_meta">Arsip Website Profil Siswa &middot; GitHub Pages <i>&middot;</i> 2026</span>
+        </span>
+      </a>
+
+<!-- 03. TIDAK BISA DIKUNJUNGI (DB Perpustakaan - Offline/Local) -->
+      <div class="card border-0 bg-transparent project-card is-disabled" aria-disabled="true">
+        <span class="card__media">
+          <img src="assets/mysql.png" alt="Database Perpustakaan" loading="lazy" width="1140" height="840" />
+          <span class="card__index" aria-hidden="true">03</span>
+          <span class="card__btn card__btn--lock" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="card__status" tabindex="0" data-tip-key="p3_tip">Offline</span>
+        </span>
+        <span class="card__foot">
+          <span class="card__title" data-i18n="p3_title">DB Perpustakaan</span>
+          <span class="card__meta">MySQL/MariaDB &middot; DDL, DML &amp; DCL (Offline) <i>&middot;</i> 2026</span>
+        </span>
+      </div>
+
+<!-- 04. TIDAK BISA DIKUNJUNGI (Java OOP System - Offline/Local) -->
+      <div class="card border-0 bg-transparent project-card is-disabled" aria-disabled="true">
+        <span class="card__media">
+          <img src="assets/hospot.png" alt="Java OOP Project" loading="lazy" width="1140" height="840" />
+          <span class="card__index" aria-hidden="true">04</span>
+          <span class="card__btn card__btn--lock" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V7a4 4 0 1 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="card__status" tabindex="0" data-tip-key="p4_tip">Offline</span>
+        </span>
+        <span class="card__foot">
+          <span class="card__title">Mikrotik Hospot </span>
+          <span class="card__meta" data-i18n="p4_meta">RouterOS, Web Proxy &amp; Custom Login <i>&middot;</i> 2026</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="container-xl">
+      <div class="works__progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <!-- ==================== COMPETENCY SHOWCASE ==================== -->
+  <section class="process" id="process">
+    <div class="process__col">
+      <div class="process__dots">
+        <button type="button" class="process__dot is-active" data-step="0" aria-pressed="true"><span class="visually-hidden">Kompetensi 1: Jaringan</span></button>
+        <button type="button" class="process__dot" data-step="1" aria-pressed="false"><span class="visually-hidden">Kompetensi 2: Database</span></button>
+        <button type="button" class="process__dot" data-step="2" aria-pressed="false"><span class="visually-hidden">Kompetensi 3: Coding</span></button>
+      </div>
+
+      <ol class="process__steps">
+        <li><button type="button" class="process__word is-active" data-step="0" aria-pressed="true">Network</button></li>
+        <li><button type="button" class="process__word" data-step="1" aria-pressed="false">Database</button></li>
+        <li><button type="button" class="process__word" data-step="2" aria-pressed="false">Coding</button></li>
+      </ol>
+      <div class="process__copy">
+        <p class="process__text is-active" data-step="0" data-i18n="proc_net">Konfigurasi jaringan menggunakan MikroTik Winbox, manajemen bandwidth queue, pengaturan NAT dan Web Proxy redirect, serta kustomisasi halaman login Hotspot.</p>
+        <p class="process__text" data-step="1" data-i18n="proc_db">Perancangan dan administrasi basis data relasional menggunakan MySQL dan MariaDB di lingkungan XAMPP/phpMyAdmin dengan penguasaan query DDL, DML, serta DCL (90%).</p>
+        <p class="process__text" data-step="2" data-i18n="proc_code">Pengembangan antarmuka web responsif dengan HTML, CSS, dan JavaScript di Visual Studio Code serta pemrograman berorientasi objek menggunakan bahasa Java (70%).</p>
+      </div>
+    </div>
+
+    <div class="process__media">
+      <figure class="process__shot is-active" data-step="0"><img src="assets/mikrotik.jpeg" alt="Kompetensi Jaringan" loading="lazy" /></figure>
+      <figure class="process__shot" data-step="1"><img src="assets/database.png" alt="Kompetensi Basis Data" loading="lazy" /></figure>
+      <figure class="process__shot" data-step="2"><img src="assets/coding.png" alt="Kompetensi Pemrograman" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <!-- ==================== 05. CONTACT & FOOTER ==================== -->
+  <footer class="foot" id="contact">
+    <div class="container-xl">
+      <div class="foot__head-row d-flex justify-content-between align-items-start mb-5">
+        <h2 class="foot__big-title m-0"><span>/</span><span data-i18n="title_contact">Contact</span></h2>
+        <span class="section-count text-white-50">05<span class="opacity-50">/05</span></span>
+      </div>
+
+      <div class="row g-5">
+        <nav class="col-6 col-md-3 foot__col" aria-label="Menu footer">
+          <h3 class="foot__head" data-i18n="foot_nav">Navigasi</h3>
+          <a href="#hero" data-i18n="foot_home">Beranda</a>
+          <a href="#about" data-i18n="nav_about">About Me</a>
+          <a href="#tech-stack" data-i18n="nav_stack">Tools</a>
+          <a href="#education" data-i18n="nav_edu">Education</a>
+          <a href="#certificate" data-i18n="nav_cert">Certificate</a>
+          <a href="#project" data-i18n="nav_project">Project</a>
+        </nav>
+
+        <div class="col-6 col-md-4 foot__col">
+          <h3 class="foot__head" data-i18n="foot_social">Sosial &amp; Kontak</h3>
+          <a href="https://github.com/arshavin128" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://instagram.com/ega.anotherwrld" target="_blank" rel="noopener">Instagram</a>
+          <a href="mailto:arshavindganazaru266@gmail.com">Email</a>
+          <p class="foot__place mt-3 mb-0">Kota Blitar, Jawa Timur</p>
+          <p class="foot__blurb mt-2 mb-0">SMKN 1 Blitar &mdash; Jl. Kenari No.30, Kelurahan Plosokerep, Kecamatan Sananwetan, Kota Blitar, Jawa Timur 66134.</p>
+        </div>
+
+        <div class="col-12 col-md-5">
+          <form class="contact__form" action="https://formspree.io/f/xyejyqbj" method="POST" id="contact-form">
+            <h3 class="foot__head mb-3" data-i18n="form_title">Kirim Pesan</h3>
+            <!-- Honeypot anti-spam Formspree: bot mengisi, manusia tidak melihat -->
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true" />
+            <div class="mb-3">
+              <input type="text" class="form-control bg-dark text-white border-secondary" name="nama" data-i18n-placeholder="form_name" placeholder="Nama Anda" required />
+            </div>
+            <div class="mb-3">
+              <input type="email" class="form-control bg-dark text-white border-secondary" name="email" data-i18n-placeholder="form_email" placeholder="Email Anda" required />
+            </div>
+            <div class="mb-3">
+              <textarea class="form-control bg-dark text-white border-secondary" name="pesan" rows="3" data-i18n-placeholder="form_msg" placeholder="Tulis pesan atau ajakan kolaborasi..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-light fw-bold text-uppercase px-4 py-2 contact__btn" data-i18n="form_btn">Kirim Pesan</button>
+            <p class="contact__status mt-3 mb-0" id="contact-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <p class="foot__mark" id="ega-wordmark" aria-label="EGA">
+        <span class="ega-letter" style="--i: 0">E</span><span class="ega-letter" style="--i: 1">G</span><span class="ega-letter" style="--i: 2">A</span>
+      </p>
+
+      <div class="foot__bar d-flex flex-column flex-sm-row justify-content-between gap-2 pt-3">
+        <span>&copy; 2026 Arshavin Dega Nazaro</span>
+        <span data-i18n="foot_class">XI TJKT 1 &middot; No. Absen 10</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 Modal Lightbox Sertifikat -->
+  <div class="modal fade" id="certModal" tabindex="-1" aria-labelledby="certModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-dark text-white border-secondary">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title fs-6 fw-bold" id="certModalLabel">Sertifikat</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body text-center p-2 p-md-3">
+          <img id="cert-modal-img" src="" alt="" class="img-fluid rounded shadow" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Toast Pop-up Notifikasi Musik BGM -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="bgmToast" class="toast align-items-center border-0 shadow-lg bgm-toast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="4000">
+      <div class="d-flex align-items-center p-2">
+        <div class="bgm-toast__icon rounded-2 d-grid me-3" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+            <path d="M9 18V5l12-2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18" cy="16" r="3" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="toast-body p-0 flex-grow-1">
+          <span class="d-block text-uppercase fw-bold bgm-toast__label" data-i18n="bgm_toast_title">Sedang Diputar</span>
+          <span class="d-block bgm-toast__song" data-i18n="bgm_toast_song">Lady Killers II x Tumblr Girls</span>
+        </div>
+        <button type="button" class="btn-close ms-2 me-1" data-bs-dismiss="toast" aria-label="Tutup"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Viewfinder Corner Cursor -->
+  <div class="corner-cursor" id="corner-cursor" aria-hidden="true">
+    <span class="corner-cursor__box">
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <span class="corner-cursor__dot"></span>
+  </div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js?v=4"></script>
+</body>
+</html>
