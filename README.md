@@ -2,8 +2,7 @@
 
 Website portofolio pribadi yang menampilkan profil, keahlian, sertifikat, dan proyek di bidang **jaringan komputer (MikroTik), basis data, dan pemrograman web**. Dibuat sebagai tugas *Project Portfolio Bootstrap* (Tahap 2).
 
-**Live demo:** https://arshavin128.github.io/NAMA-REPO/
-<!-- Ganti NAMA-REPO dengan nama repository ini setelah GitHub Pages aktif -->
+**Live demo:** https://arshavin128.github.io/portfolio_V2/
 
 ## Teknologi
 
